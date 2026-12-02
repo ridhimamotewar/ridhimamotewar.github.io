@@ -681,7 +681,62 @@ main { position: relative; z-index: 2; }
 /* ── Modal: technical detail + media ── */
 .modal-media { margin: 26px 0 4px; display: grid; gap: 24px; }
 
-.tech-diagram, .tech-shot { margin: 0; }
+.tech-diagram, .tech-shot, .tech-embed, .tech-deck { margin: 0; }
+
+/* ── Slide-deck viewer ── */
+.deck-stage {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 18px; background: #1a1118;
+  border: 1px solid rgba(58, 33, 56, 0.08);
+  box-shadow: 0 14px 34px -20px rgba(58, 33, 56, 0.5);
+  touch-action: pan-y; /* horizontal swipes flip slides; vertical still scrolls the modal */
+}
+.deck-slide {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  user-select: none; -webkit-user-drag: none;
+}
+.deck-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%;
+  font-size: 1.5rem; line-height: 1; padding-bottom: 3px;
+  color: var(--plum); background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s, opacity 0.25s;
+}
+.deck-prev { left: 10px; }
+.deck-next { right: 10px; }
+.deck-nav:hover:not(:disabled) { transform: translateY(-50%) scale(1.1); }
+.deck-nav:disabled { opacity: 0.25; cursor: default; }
+.deck-nav:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.deck-bar { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.deck-count {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em;
+  color: var(--ink-soft); min-width: 3.6em;
+}
+.deck-progress {
+  flex: 1; height: 4px; border-radius: 999px; overflow: hidden;
+  background: rgba(58, 33, 56, 0.12);
+}
+.deck-progress i {
+  display: block; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), var(--plum));
+  transition: width 0.3s var(--ease-lux);
+}
+.deck-pdf {
+  font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--plum); text-decoration: none; white-space: nowrap;
+  padding: 6px 12px; border-radius: 999px; background: #fff;
+  box-shadow: 0 4px 12px -6px rgba(58, 33, 56, 0.3);
+  transition: transform 0.25s;
+}
+.deck-pdf:hover { transform: translateY(-2px); }
+
+@media (max-width: 560px) {
+  .deck-nav { width: 34px; height: 34px; font-size: 1.3rem; }
+  .deck-prev { left: 6px; }
+  .deck-next { right: 6px; }
+}
 .pipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
 .pipe-step {
   flex: 1 1 140px; min-width: 0;

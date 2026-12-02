@@ -14,7 +14,7 @@ const SITE_CONTENT = {
       title: "CoreWeave FP&A Agent Suite",
       teaser: "Three production agents for the FP&A team — one turns a 25-hour monthly review into five minutes.",
       description:
-        "As a Product Management intern at CoreWeave, I shipped three AI agents (built in Claude Code) that automated the finance team's most manual workflows. To get the logic right, I first ran the worst of them by hand: a full month-end PO compliance review that took five business days and still had errors. Then I encoded what I'd learned into a mix of deterministic rules and AI judgment — hard rules where the answer is black-and-white, AI where a human would otherwise have to eyeball it.",
+        "Three AI agents shipped for CoreWeave's finance team. The flagship, Policy Pilot, is a PO compliance agent. The deck below walks through how I took it from 50% to 96% accuracy.",
       tools: ["Claude Code", "Python", "AI agents", "BRDs & decision trees", "FP&A workflows"],
       impact: [
         "PO compliance: 25 hours of monthly analyst work now runs in ~5 minutes",
@@ -22,42 +22,11 @@ const SITE_CONTENT = {
         "CIP dashboard tied out within 1% in its first month",
         "3+ business days returned to analysts every month, year after year",
       ],
-      techGroups: [
-        {
-          h: "Direct/Indirect Spend Routing Bot",
-          items: [
-            "The problem: classifying spend as Capex vs. Opex was manual and inconsistent, and miscategorized spend threw off downstream reporting.",
-            "The input: anyone can type a plain-language description or upload an invoice/PO — no finance background required.",
-            "The logic: a BRD-driven decision tree handles the clear-cut rules, with AI classification layered in for the judgment calls a fixed rulebook can't cover.",
-            "The rollout: phase-tested through FP&A → Procurement → finance & accounting, then opened to the whole company.",
-          ],
-        },
-        {
-          h: "Policy Pilot (PO Compliance Agent)",
-          items: [
-            "The problem: a full month-end PO compliance review took an analyst 5 business days by hand — and still had errors.",
-            "The data: pulls raw invoice data straight from enterprise data systems for the month selected.",
-            "The check: deterministic rules catch the hard violations — duplicate POs, exhausted POs, unlinked invoices — while AI flags the softer policy violations that need pattern-matching, not just a threshold.",
-            "The output: a headline overview, an eleven-tab analysis workbook, and a leadership-ready branded deck, generated automatically.",
-          ],
-        },
-        {
-          h: "CIP Dashboard",
-          items: [
-            "The problem: Construction-in-Progress data lived in a static spreadsheet someone had to update by hand.",
-            "The build: reuses the Policy Pilot pattern to turn it into a live dashboard instead.",
-            "The handoff: documented the pattern so any other finance team can build their own version.",
-          ],
-        },
-      ],
-      diagram: {
-        caption: "Policy Pilot's month-end run: pick a month, get the full analysis.",
-        steps: [
-          { t: "Pick a month", s: "One input" },
-          { t: "Pull invoice data", s: "Enterprise data systems" },
-          { t: "Rules + AI judgment", s: "Hard rules, AI where it counts" },
-          { t: "Full deliverables", s: "Overview · 11-tab workbook · deck" },
-        ],
+      deck: {
+        title: "Policy Pilot — product case deck",
+        dir: "assets/projects/policy-pilot/",
+        count: 20,
+        pdf: "assets/projects/policy-pilot/policy-pilot-product-case.pdf",
       },
       logo: "assets/projects/coreweave-logo.png",
       accent: "#8fa3b8",
@@ -642,8 +611,48 @@ function embedHTML(embed) {
   </figure>`;
 }
 
+/* Slide-deck viewer. A PDF deck is pre-rendered to one image per slide so it
+   works on every browser — inline PDF iframes are ignored by most mobile
+   browsers. Slides live at <dir>slide-01.jpg … slide-NN.jpg. */
+const slidePath = (dir, i) => `${dir}slide-${String(i).padStart(2, "0")}.jpg`;
+
+function deckHTML(d) {
+  if (!d) return "";
+  const label = d.title || "Slide deck";
+  return `<figure class="tech-deck" data-dir="${d.dir}" data-count="${d.count}" data-index="1" data-label="${label}">
+    <div class="deck-stage">
+      <img class="deck-slide" src="${slidePath(d.dir, 1)}" alt="${label}, slide 1 of ${d.count}" draggable="false" />
+      <button type="button" class="deck-nav deck-prev" aria-label="Previous slide" disabled>‹</button>
+      <button type="button" class="deck-nav deck-next" aria-label="Next slide">›</button>
+    </div>
+    <div class="deck-bar">
+      <span class="deck-count" aria-live="polite">1 / ${d.count}</span>
+      <span class="deck-progress" aria-hidden="true"><i style="width:${100 / d.count}%"></i></span>
+      ${d.pdf ? `<a class="deck-pdf" href="${d.pdf}" target="_blank" rel="noopener">Full-size PDF ↗</a>` : ""}
+    </div>
+  </figure>`;
+}
+
+function deckGo(fig, delta) {
+  if (!fig) return;
+  const count = Number(fig.dataset.count);
+  const i = Math.min(count, Math.max(1, Number(fig.dataset.index) + delta));
+  if (i === Number(fig.dataset.index)) return;
+  const dir = fig.dataset.dir;
+  fig.dataset.index = String(i);
+  const img = $(".deck-slide", fig);
+  img.src = slidePath(dir, i);
+  img.alt = `${fig.dataset.label}, slide ${i} of ${count}`;
+  $(".deck-count", fig).textContent = `${i} / ${count}`;
+  $(".deck-progress i", fig).style.width = `${(i / count) * 100}%`;
+  $(".deck-prev", fig).disabled = i === 1;
+  $(".deck-next", fig).disabled = i === count;
+  for (const j of [i + 1, i - 1]) if (j >= 1 && j <= count) new Image().src = slidePath(dir, j); // warm the neighbors
+}
+
 function mediaHTML(p) {
-  let html = embedHTML(p.embed);
+  let html = deckHTML(p.deck);
+  html += embedHTML(p.embed);
   html += p.diagram ? diagramHTML(p.diagram, p.accent) : "";
   (p.media || []).forEach((m) => {
     html += `<figure class="tech-shot">
@@ -697,6 +706,27 @@ function closeModal() {
 $(".modal-close", modal).addEventListener("click", closeModal);
 modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !modalBackdrop.hidden) closeModal(); });
+
+/* Deck controls — delegated, since the viewer is re-rendered on every modal open */
+const modalMedia = $(".modal-media", modal);
+modalMedia.addEventListener("click", (e) => {
+  const btn = e.target.closest(".deck-nav");
+  if (btn) deckGo(btn.closest(".tech-deck"), btn.classList.contains("deck-next") ? 1 : -1);
+});
+let deckSwipeX = null;
+modalMedia.addEventListener("pointerdown", (e) => {
+  deckSwipeX = e.target.closest(".deck-stage") && !e.target.closest(".deck-nav") ? e.clientX : null;
+});
+modalMedia.addEventListener("pointerup", (e) => {
+  if (deckSwipeX === null) return;
+  const dx = e.clientX - deckSwipeX;
+  deckSwipeX = null;
+  if (Math.abs(dx) > 40) deckGo($(".tech-deck", modalMedia), dx < 0 ? 1 : -1);
+});
+addEventListener("keydown", (e) => {
+  if (modalBackdrop.hidden || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+  deckGo($(".tech-deck", modalMedia), e.key === "ArrowRight" ? 1 : -1);
+});
 
 /* ═══════════ EXPANDABLE LEADERSHIP CARDS ═══════════ */
 $$(".lead-toggle").forEach((btn) => {
