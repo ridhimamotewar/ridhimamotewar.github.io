@@ -12,15 +12,16 @@ const SITE_CONTENT = {
       id: "coreweave-agents",
       tag: "CoreWeave · Summer 2026",
       title: "CoreWeave FP&A Agent Suite",
-      teaser: "Three production agents for the FP&A team — one turns a 25-hour monthly review into five minutes.",
+      teaser: "Three production agents for the FP&A team — one turns a two-week monthly review into two days, at 96% accuracy.",
       description:
         "Three AI agents shipped for CoreWeave's finance team. The flagship, Policy Pilot, is a PO compliance agent. The deck below walks through how I took it from 50% to 96% accuracy.",
       tools: ["Claude Code", "Python", "AI agents", "BRDs & decision trees", "FP&A workflows"],
       impact: [
-        "PO compliance: 25 hours of monthly analyst work now runs in ~5 minutes",
-        "Spend-routing bot live on the internal app platform and available to the entire organization",
-        "CIP dashboard tied out within 1% in its first month",
-        "3+ business days returned to analysts every month, year after year",
+        "Policy Pilot: 50% → 96% accuracy on the June close (70% target), and a two-week monthly manual check down to 2 days including review",
+        "~5-minute agent run across ~2,500 POs a month",
+        "Spend classification bot piloted in FP&A, now used company-wide",
+        "Invoice/PO error detection surfaced ~$2M in potential H1 spend violations",
+        "CIP dashboard moved from data lake to live dashboard, saving ~20 hours a month",
       ],
       deck: {
         title: "Policy Pilot — product case deck",
@@ -211,7 +212,7 @@ const SITE_CONTENT = {
       {
         keys: ["coreweave", "intern", "fp&a", "fpa", "finance team", "agents", "analyst", "policy pilot", "union"],
         reply:
-          "Her freshest coat! ✨ In Summer 2026 Ridhima interned on CoreWeave's FP&A team and shipped three agents built in Claude Code: a spend-routing bot live on the internal app platform for the whole org, Policy Pilot (turns a 25-hour monthly PO compliance review into ~5 minutes), and a live CIP dashboard that tied out within 1%. The full case study is the first card in the Projects gallery.",
+          "Her freshest coat! ✨ In Summer 2026 Ridhima interned on CoreWeave's FP&A team and shipped three agents built in Claude Code: a spend-routing bot live on the internal app platform for the whole org, Policy Pilot (took a two-week monthly PO compliance check down to 2 days at 96% accuracy, with a ~5-minute agent run), and a live CIP dashboard that saves ~20 hours a month. The full case study is the first card in the Projects gallery.",
       },
       {
         keys: ["who", "about", "ridhima", "yourself", "she", "her story", "background", "bio"],
@@ -226,7 +227,7 @@ const SITE_CONTENT = {
       {
         keys: ["project", "work", "portfolio", "built", "case study", "gallery", "app", "ode", "echo", "lunar", "dankmeyer", "prosthetic"],
         reply:
-          "Six pieces in the gallery: the CoreWeave FP&A Agent Suite (a 25-hour review cut to 5 minutes), Ode (eye-driven speech — Anthropic Hackathon track winner), Echo Eyes (Congressional App Challenge Top 3, with a demo video), Lunar Llamas (patent-pending hygiene units), the Penn Hyperloop TBM muck chamber (2nd at TBC's competition), and Dankmeyer prosthetics (their first-ever high school intern, with the full project slideshow). Tap the gold Projects bottle! 💅",
+          "Six pieces in the gallery: the CoreWeave FP&A Agent Suite (a two-week monthly review cut to 2 days, at 96% accuracy), Ode (eye-driven speech — Anthropic Hackathon track winner), Echo Eyes (Congressional App Challenge Top 3, with a demo video), Lunar Llamas (patent-pending hygiene units), the Penn Hyperloop TBM muck chamber (2nd at TBC's competition), and Dankmeyer prosthetics (their first-ever high school intern, with the full project slideshow). Tap the gold Projects bottle! 💅",
       },
       {
         keys: ["skill", "stack", "tech", "tools", "language", "code", "react", "python", "java", "ocaml", "figma", "cad", "solidworks", "onshape", "marathi"],

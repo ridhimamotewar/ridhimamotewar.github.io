@@ -44,10 +44,10 @@ IDENTITY & EDUCATION
 
 COREWEAVE (most recent — Product Management Intern, Summer 2026)
 Built three AI agents in Claude Code for the finance team, mixing deterministic rules with AI judgment:
-1. Direct/Indirect Spend Routing Bot — classifies spend (Capex vs. Opex) from a plain-language description or an uploaded invoice/PO; BRD-driven decision trees plus AI classification; live on the internal app platform for the whole organization.
-2. Policy Pilot (PO Compliance Agent) — turned a 25-hour monthly PO compliance review (5 business days by hand, with errors) into a ~5-minute run; pulls raw invoice data, catches duplicate/exhausted POs and unlinked invoices; outputs an overview, an 11-tab workbook, and a leadership-ready deck.
-3. CIP Dashboard — replaced a manually updated Construction-in-Progress spreadsheet with a live dashboard; tied out within 1% in its first month.
-Net effect: 3+ business days returned to analysts every month.
+1. Direct/Indirect Spend Routing Bot — classifies spend (Capex vs. Opex) from a plain-language description or an uploaded invoice/PO; BRD-driven decision trees plus AI classification; piloted in FP&A, now live on the internal app platform and used company-wide.
+2. Policy Pilot (PO Compliance Agent) — the flagship. Replaced a two-week monthly manual PO check (about 35K POs a year, ~2,500 a month) with a ~5-minute agent run plus review, so the whole cycle takes 2 days instead of two weeks. Accuracy went from 50% to 96% on the June close (70% target; 90%+ across the year). Rules handle what's predictable (duplicates, split spend, thresholds), AI handles judgment, people sign off; live ERP data via MCP; outputs a 12-tab workbook and a 5-slide CFO deck. The full product-case slide deck is in the CoreWeave project on the site. Related invoice/PO error detection surfaced ~$2M in potential H1 spend violations.
+3. CIP Dashboard — moved Construction-in-Progress reporting from a data lake to a live dashboard, saving ~20 hours a month.
+The spend classification bot was piloted in FP&A and is now used company-wide.
 
 PROJECTS (the gold Projects bottle)
 - Ode — Anthropic Hackathon Track Winner (2025). Assistive presentation platform for people with cerebral palsy and ALS: three eye-driven inputs + blink navigation become real-time AI-generated speech through a Flask backend; slides, live Q&A, and transcripts with sub-1-second response.
